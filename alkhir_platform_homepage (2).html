@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALKHIR - خيرك يوصل</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#1E40AF',     /* Custom Deep Blue for details */
+                            green: '#10B981',    /* Friendly Soft Green */
+                            greenLight: '#ECFDF5', /* Extremely Soft Green background */
+                            orange: '#F97316',   /* Energizing Orange for primary CTA */
+                            orangeHover: '#EA580C',
+                            dark: '#1F2937'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter (English) & Cairo (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Smooth state transitions */
+        .transition-all-300 {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Soft custom shadows */
+        .custom-shadow {
+            box-shadow: 0 10px 30px -10px rgba(30, 64, 175, 0.08);
+        }
+        .custom-shadow-lg {
+            box-shadow: 0 20px 40px -15px rgba(30, 64, 175, 0.12);
+        }
+        /* Custom floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-brand-orange selection:text-white overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Left: Logo & Brand -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="scrollToTop()">
+                <div class="w-10 h-10 rounded-xl bg-brand-green flex items-center justify-center text-white font-bold text-xl shadow-md shadow-emerald-200 transition-transform duration-300 hover:scale-105">
+                    خ
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold text-brand-blue tracking-wider font-sans">ALKHIR</span>
+                    <span class="text-xs text-brand-green font-semibold tracking-widest uppercase -mt-1 font-sans">خيرك يوصل</span>
+                </div>
+            </div>
+
+            <!-- Middle/Right: Desktop Navigation & Interactive Dropdown -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#problem" class="text-sm font-semibold text-slate-600 hover:text-brand-blue transition-colors duration-200" data-translate="navProblem">The Problem</a>
+                <a href="#solution" class="text-sm font-semibold text-slate-600 hover:text-brand-blue transition-colors duration-200" data-translate="navSolution">Our Solution</a>
+                <a href="#how-it-works" class="text-sm font-semibold text-slate-600 hover:text-brand-blue transition-colors duration-200" data-translate="navHow">How It Works</a>
+                
+                <!-- DROPDOWN MENU -->
+                <div class="relative inline-block text-left" id="dropdown-container">
+                    <button onclick="toggleDropdown()" class="inline-flex items-center justify-center gap-x-1.5 rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-200 hover:bg-slate-50 transition-all-300">
+                        <span id="dropdown-selected" data-translate="navDropdown">Explore Initiatives</span>
+                        <svg class="-mr-1 h-5 w-5 text-slate-400 transition-transform duration-200" id="dropdown-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown item list -->
+                    <div id="dropdown-menu" class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-xl bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none opacity-0 scale-95 pointer-events-none transition-all duration-200">
+                        <div class="py-1 px-1">
+                            <a href="javascript:void(0)" onclick="selectDropdown('Direct Family Aid')" class="group flex items-center px-4 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-brand-green rounded-lg transition-colors duration-150">
+                                <svg class="mr-3 h-5 w-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                                <span data-translate="ddOption1">Direct Family Aid</span>
+                            </a>
+                            <a href="javascript:void(0)" onclick="selectDropdown('Winter Warmth')" class="group flex items-center px-4 py-3 text-sm text-slate-700 hover:bg-orange-50 hover:text-brand-orange rounded-lg transition-colors duration-150">
+                                <svg class="mr-3 h-5 w-5 text-orange-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                <span data-translate="ddOption2">Winter Warmth</span>
+                            </a>
+                            <a href="javascript:void(0)" onclick="selectDropdown('Medical Support')" class="group flex items-center px-4 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-brand-blue rounded-lg transition-colors duration-150">
+                                <svg class="mr-3 h-5 w-5 text-brand-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                                <span data-translate="ddOption3">Medical Support</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Right: Language Selector & CTA -->
+            <div class="flex items-center space-x-4">
+                <!-- Dual Language Toggle Switch -->
+                <button onclick="toggleLanguage()" class="text-sm font-bold text-brand-blue hover:text-brand-orange bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-lg transition-all duration-200 flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                    <span id="lang-btn-text">العربية</span>
+                </button>
+
+                <button onclick="openHelpModal()" class="hidden sm:inline-flex items-center justify-center bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-orange-100 hover:shadow-lg transition-all-300 hover:-translate-y-0.5" data-translate="ctaStart">
+                    Start Helping
+                </button>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-slate-600 hover:text-brand-blue focus:outline-none p-1 rounded-lg hover:bg-slate-100">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 py-4 px-4 transition-all duration-300">
+            <div class="flex flex-col space-y-3">
+                <a href="#problem" onclick="toggleMobileMenu()" class="text-slate-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-50 hover:text-brand-blue" data-translate="navProblem">The Problem</a>
+                <a href="#solution" onclick="toggleMobileMenu()" class="text-slate-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-50 hover:text-brand-blue" data-translate="navSolution">Our Solution</a>
+                <a href="#how-it-works" onclick="toggleMobileMenu()" class="text-slate-600 font-semibold py-2 px-3 rounded-lg hover:bg-slate-50 hover:text-brand-blue" data-translate="navHow">How It Works</a>
+                <hr class="border-slate-100">
+                <button onclick="openHelpModal(); toggleMobileMenu();" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-white text-center font-bold py-3 rounded-xl shadow-md transition-all-300" data-translate="ctaStart">
+                    Start Helping
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+        
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden bg-white pt-10 pb-16 md:pt-16 md:pb-24">
+            <!-- Background Decorative Orbs -->
+            <div class="absolute top-1/4 -left-36 w-96 h-96 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 -right-24 w-80 h-80 bg-orange-100/40 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hand: Copy & Action -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        
+                        <!-- Trust Badge -->
+                        <div class="inline-flex items-center gap-2 bg-emerald-50 text-brand-green px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6 border border-emerald-100 shadow-sm mx-auto lg:mx-0">
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            <span data-translate="heroBadge">100% Direct, Peer-to-Peer & Fully Transparent</span>
+                        </div>
+
+                        <!-- Main Multilingual Title -->
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-blue leading-[1.15] mb-6">
+                            <span class="block text-brand-orange mb-2 font-black tracking-normal" data-translate="heroMainTitle">ALKHIR - خيرك يوصل</span>
+                            <span class="text-slate-800 text-3xl sm:text-4xl lg:text-5xl font-bold" data-translate="heroSub">Connecting Hearts Directly</span>
+                        </h1>
+
+                        <!-- Detailed Subtitle -->
+                        <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed font-light" data-translate="heroDescription">
+                            Your direct link to families who deserve support. Skip the complexities, experience direct verified connection, and secure complete peace of mind.
+                        </p>
+
+                        <!-- Primary CTA Grid -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <button onclick="openHelpModal()" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-xl shadow-lg shadow-orange-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 focus:ring-4 focus:ring-orange-200">
+                                <span data-translate="ctaStart">Start Helping</span>
+                                <svg class="w-5 h-5 ml-2 rtl:mr-2 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                            <a href="#how-it-works" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-xl transition-all duration-300 border border-slate-200">
+                                <span data-translate="btnLearnMore">Learn How It Works</span>
+                            </a>
+                        </div>
+
+                        <!-- Live Interactive Stats Ribbon -->
+                        <div class="mt-12 pt-8 border-t border-slate-100 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                            <div>
+                                <span class="block text-2xl sm:text-3xl font-extrabold text-brand-blue" id="stat-families">14,230+</span>
+                                <span class="text-xs sm:text-sm text-slate-500 font-medium" data-translate="statFamilies">Families Helped</span>
+                            </div>
+                            <div>
+                                <span class="block text-2xl sm:text-3xl font-extrabold text-brand-green" id="stat-raised">$4.8M+</span>
+                                <span class="text-xs sm:text-sm text-slate-500 font-medium" data-translate="statDonated">Direct Aid Delivered</span>
+                            </div>
+                            <div>
+                                <span class="block text-2xl sm:text-3xl font-extrabold text-brand-orange">100%</span>
+                                <span class="text-xs sm:text-sm text-slate-500 font-medium" data-translate="statTransparency">Dignity Retained</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Hand: Highly appealing interactive preview card -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-[400px] lg:max-w-none">
+                            <!-- Background Accent Square -->
+                            <div class="absolute -inset-4 bg-gradient-to-tr from-brand-greenLight to-orange-50 rounded-3xl -rotate-3 scale-105 pointer-events-none"></div>
+                            
+                            <!-- Interactive Card Cover -->
+                            <div class="relative bg-white rounded-2xl p-6 custom-shadow-lg border border-slate-100 animate-float">
+                                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-extrabold text-slate-800" data-translate="cardVerifiedFamily">Verified Case #4812</h4>
+                                            <p class="text-xs text-brand-green font-bold" data-translate="cardStatus">Direct Transfer Active</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs bg-emerald-50 text-brand-green font-extrabold px-2.5 py-1 rounded-full uppercase" data-translate="cardActive">98% Funded</span>
+                                </div>
+
+                                <!-- Card Quote -->
+                                <div class="my-5">
+                                    <p class="text-slate-600 text-sm italic font-medium leading-relaxed" data-translate="cardTestimonial">
+                                        "Thanks to ALKHIR, we directly paid for my daughter's vital heart surgery without waiting in shame. The donors are our angels."
+                                    </p>
+                                    <p class="text-xs text-slate-400 mt-2 font-bold" data-translate="cardAuthor">— Um-Ahmad, Verified Recipient</p>
+                                </div>
+
+                                <!-- Mini Interactive Donation Slide -->
+                                <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                                    <div class="flex justify-between text-xs text-slate-500 font-semibold mb-2">
+                                        <span data-translate="cardGoal">Goal: $2,400</span>
+                                        <span class="text-brand-blue" data-translate="cardRaised">$2,352 Raised</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-gradient-to-r from-brand-green to-brand-blue h-2 rounded-full w-[98%]"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Micro-Impact Actions -->
+                                <div class="mt-4 flex gap-2">
+                                    <button onclick="quickDonate(25)" class="flex-1 bg-slate-50 hover:bg-brand-greenLight hover:text-brand-green text-slate-700 text-xs font-bold py-2 rounded-lg border border-slate-200 hover:border-brand-green transition-all duration-150">+$25</button>
+                                    <button onclick="quickDonate(50)" class="flex-1 bg-slate-50 hover:bg-brand-greenLight hover:text-brand-green text-slate-700 text-xs font-bold py-2 rounded-lg border border-slate-200 hover:border-brand-green transition-all duration-150">+$50</button>
+                                    <button onclick="quickDonate(100)" class="flex-1 bg-slate-50 hover:bg-brand-greenLight hover:text-brand-green text-slate-700 text-xs font-bold py-2 rounded-lg border border-slate-200 hover:border-brand-green transition-all duration-150">+$100</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEM SECTION -->
+        <section id="problem" class="bg-slate-50 py-16 md:py-24 border-t border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-extrabold tracking-widest text-brand-orange uppercase mb-3" data-translate="problemBadge">The Urgent Challenge</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-brand-blue tracking-tight" data-translate="problemTitle">The Obstacles of Dignified Giving</h3>
+                    <p class="text-slate-500 mt-4 text-base sm:text-lg font-light leading-relaxed" data-translate="problemSubtitle">
+                        Conventional systems of distributing aid are often broken, leaving those in pain waiting too long.
+                    </p>
+                </div>
+
+                <!-- Problem Core Highlight Card -->
+                <div class="bg-white rounded-3xl p-8 md:p-12 custom-shadow border border-slate-100 max-w-4xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-4 flex justify-center">
+                            <!-- Custom Warning SVG Graphic -->
+                            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-orange-50 flex items-center justify-center text-brand-orange">
+                                <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            </div>
+                        </div>
+                        <div class="md:col-span-8 text-center md:text-left">
+                            <h4 class="text-2xl font-bold text-slate-800 mb-4" data-translate="problemStatementHeading">A System Failing Those in Need</h4>
+                            <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-light" data-translate="problemMainText">
+                                "Many people in need lack a secure and transparent way to receive help while maintaining their dignity."
+                            </p>
+                            <div class="mt-6 flex flex-wrap gap-4 justify-center md:justify-start">
+                                <span class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-xs font-bold border border-red-100 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 bg-red-600 rounded-full"></span>
+                                    <span data-translate="problemTag1">Loss of Privacy</span>
+                                </span>
+                                <span class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-xs font-bold border border-red-100 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 bg-red-600 rounded-full"></span>
+                                    <span data-translate="problemTag2">High Commission Fees</span>
+                                </span>
+                                <span class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-xs font-bold border border-red-100 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 bg-red-600 rounded-full"></span>
+                                    <span data-translate="problemTag3">Zero Delivery Proof</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SOLUTION SECTION -->
+        <section id="solution" class="bg-white py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-extrabold tracking-widest text-brand-green uppercase mb-3" data-translate="solutionBadge">Our Core Mission</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-brand-blue tracking-tight" data-translate="solutionTitle">Direct verified donor-family links</h3>
+                    <p class="text-slate-500 mt-4 text-base sm:text-lg font-light leading-relaxed" data-translate="solutionSubtitle">
+                        Designed meticulously to ensure that every single coin goes exactly where it is destined, immediately.
+                    </p>
+                </div>
+
+                <!-- Solution Core Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+                    
+                    <!-- Solution visual mock -->
+                    <div class="relative order-2 lg:order-1">
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-brand-blue to-emerald-50 rounded-2xl rotate-2 opacity-50 pointer-events-none"></div>
+                        <div class="relative bg-brand-greenLight rounded-2xl p-8 border border-emerald-100">
+                            <h4 class="text-brand-green font-extrabold text-sm uppercase mb-2" data-translate="solutionMockSub">ALKHIR Security Layer</h4>
+                            <p class="text-xl font-bold text-slate-800 leading-snug mb-6" data-translate="solutionMockTitle">
+                                Built to restore transparency, efficiency, and absolute trust.
+                            </p>
+
+                            <!-- Three Direct Benefits list -->
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    </div>
+                                    <p class="text-slate-600 text-sm font-medium" data-translate="solutionPoint1">Zero operational cut taken from the donation value.</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    </div>
+                                    <p class="text-slate-600 text-sm font-medium" data-translate="solutionPoint2">Personal receiver details are locked using modern key security.</p>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    </div>
+                                    <p class="text-slate-600 text-sm font-medium" data-translate="solutionPoint3">Blockchain-grade delivery receipt shared with you directly.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Solution Statement & CTA -->
+                    <div class="space-y-6 order-1 lg:order-2">
+                        <div class="w-12 h-12 rounded-xl bg-brand-greenLight flex items-center justify-center text-brand-green">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <h4 class="text-2xl sm:text-3xl font-bold text-slate-800 tracking-tight" data-translate="solutionStatementHeading">"A trusted platform connecting donors directly with verified families in need."</h4>
+                        <p class="text-slate-600 font-light leading-relaxed" data-translate="solutionMainText">
+                            We bypass excessive organizational overhead, establishing a safe, real-time mechanism designed specifically to prioritize respect, speed, and real change.
+                        </p>
+                        <div>
+                            <button onclick="openHelpModal()" class="inline-flex items-center justify-center px-6 py-3 text-sm font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-xl shadow-md transition-all-300">
+                                <span data-translate="ctaStart">Start Helping</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS SECTION -->
+        <section id="how-it-works" class="bg-slate-50 py-16 md:py-24 border-t border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-extrabold tracking-widest text-brand-blue uppercase mb-3" data-translate="howBadge">Three Steps To Impact</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-brand-blue tracking-tight" data-translate="howTitle">How the ALKHIR Process Works</h3>
+                    <p class="text-slate-500 mt-4 text-base sm:text-lg font-light leading-relaxed" data-translate="howSubtitle">
+                        Designed with ultimate simplicity in mind, to give you complete visibility at each stage of the process.
+                    </p>
+                </div>
+
+                <!-- 3-Step Process Steps Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto relative">
+                    
+                    <!-- Connection Line for desktop -->
+                    <div class="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-emerald-100 via-orange-100 to-blue-100 -translate-y-12"></div>
+
+                    <!-- Step 1 Card -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 custom-shadow transition-transform duration-300 hover:-translate-y-1 relative z-10 text-center">
+                        <div class="w-14 h-14 bg-emerald-100 text-brand-green rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-6">1</div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2" data-translate="step1Title">Verify Case</h4>
+                        <p class="text-sm text-slate-500 font-light leading-relaxed" data-translate="step1Desc">
+                            Local verifiers personally visit, check economic proof, and approve each story before publish.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 Card -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 custom-shadow transition-transform duration-300 hover:-translate-y-1 relative z-10 text-center">
+                        <div class="w-14 h-14 bg-orange-100 text-brand-orange rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-6">2</div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2" data-translate="step2Title">Donate Securely</h4>
+                        <p class="text-sm text-slate-500 font-light leading-relaxed" data-translate="step2Desc">
+                            Commit your preferred donation using highly secured, encrypted processing methods.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 Card -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 custom-shadow transition-transform duration-300 hover:-translate-y-1 relative z-10 text-center">
+                        <div class="w-14 h-14 bg-blue-100 text-brand-blue rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-6">3</div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2" data-translate="step3Title">Track Delivery</h4>
+                        <p class="text-sm text-slate-500 font-light leading-relaxed" data-translate="step3Desc">
+                            Receive real-time receipt notification and visual confirmation once delivery completes.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LIVE ACTION CARD -->
+        <section class="bg-white py-16 md:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="bg-gradient-to-tr from-brand-blue via-brand-blue to-blue-900 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-10"></div>
+                    
+                    <div class="relative z-10 space-y-6">
+                        <h3 class="text-3xl sm:text-4xl font-extrabold" data-translate="ctaCardHeading">Ready to secure lives?</h3>
+                        <p class="text-blue-100 text-base sm:text-lg max-w-xl mx-auto font-light leading-relaxed" data-translate="ctaCardText">
+                            Even a minimal gesture can provide warm clothes, medicine, or healthy food to a child tonight.
+                        </p>
+                        <div>
+                            <button onclick="openHelpModal()" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-brand-blue bg-white hover:bg-emerald-50 rounded-xl shadow-lg transition-all duration-300 hover:scale-105">
+                                <span data-translate="ctaStart">Start Helping</span>
+                                <svg class="w-5 h-5 ml-2 rtl:mr-2 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-b border-slate-900 pb-8">
+                
+                <!-- Left: Logo & Brand -->
+                <div class="flex items-center justify-center md:justify-start space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-brand-green flex items-center justify-center text-white font-bold text-lg">
+                        خ
+                    </div>
+                    <span class="text-lg font-bold text-white tracking-wider">ALKHIR</span>
+                </div>
+
+                <!-- Center: Copyright -->
+                <div class="text-center text-sm font-light">
+                    &copy; 2026 ALKHIR Platform. All rights reserved.
+                </div>
+
+                <!-- Right: Quick Links / Socials -->
+                <div class="flex justify-center md:justify-end space-x-6 text-sm">
+                    <a href="#problem" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#solution" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+
+            </div>
+            <div class="pt-8 text-center text-xs font-light text-slate-600">
+                Created with careful precision, prioritizing speed, clean code, and zero organizational friction.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- INTERACTIVE POPUP FORM (MODAL) -->
+    <div id="help-modal" class="fixed inset-0 z-50 overflow-y-auto hidden opacity-0 transition-opacity duration-300 pointer-events-none" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeHelpModal()"></div>
+
+        <!-- Modal Wrapper -->
+        <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+            <div class="relative transform overflow-hidden rounded-2xl bg-white px-4 pb-4 pt-5 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-8 border border-slate-100">
+                
+                <!-- Close Button -->
+                <button onclick="closeHelpModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 focus:outline-none p-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
+                <!-- Form Content State -->
+                <div id="modal-form-state">
+                    <!-- Icon Indicator -->
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-greenLight text-brand-green mb-4">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"/></svg>
+                    </div>
+
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-bold leading-6 text-brand-blue" id="modal-title" data-translate="modalHeading">Make a Real Difference</h3>
+                        <p class="text-sm text-slate-500 mt-2 font-light" data-translate="modalSub">Specify your preferences, and we will direct your support.</p>
+                    </div>
+
+                    <!-- Popup Interactive Form -->
+                    <form id="donation-form" onsubmit="submitDonation(event)" class="space-y-4">
+                        
+                        <!-- Initiative Type Picker -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2" data-translate="labelInitiative">Select Campaign</label>
+                            <select id="initiative-select" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition-all" required>
+                                <option value="Direct Family Aid" data-translate="ddOption1">Direct Family Aid</option>
+                                <option value="Winter Warmth" data-translate="ddOption2">Winter Warmth</option>
+                                <option value="Medical Support" data-translate="ddOption3">Medical Support</option>
+                            </select>
+                        </div>
+
+                        <!-- Donation Amount -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2" data-translate="labelAmount">Donation Amount ($ USD)</label>
+                            <div class="relative rounded-xl shadow-sm">
+                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <span class="text-slate-400 font-bold">$</span>
+                                </div>
+                                <input type="number" id="donation-amount" min="5" value="50" class="w-full rounded-xl border border-slate-200 pl-8 pr-4 py-3 text-sm font-semibold focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition-all" required>
+                            </div>
+                        </div>
+
+                        <!-- User Contact Info -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2" data-translate="labelName">Full Name</label>
+                            <input type="text" id="donor-name" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition-all" placeholder="John Doe" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2" data-translate="labelEmail">Email Address</label>
+                            <input type="email" id="donor-email" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-brand-green focus:ring-1 focus:ring-brand-green outline-none transition-all" placeholder="name@example.com" required>
+                        </div>
+
+                        <!-- Checkbox: Maintain anonymity -->
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="donor-anonymous" class="rounded border-slate-300 text-brand-green focus:ring-brand-green h-4 w-4">
+                            <label for="donor-anonymous" class="text-xs text-slate-500 font-semibold cursor-pointer" data-translate="labelAnonymous">Donate anonymously</label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all duration-300 hover:shadow-lg flex items-center justify-center gap-2">
+                                <span data-translate="btnSubmitDonation">Process Safe Donation</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- SUCCESS FEEDBACK VIEW (Shown dynamically after submission) -->
+                <div id="modal-success-state" class="hidden text-center py-6 space-y-6">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-brand-green">
+                        <svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-bold text-slate-800" data-translate="successHeading">Thank You! خيرك يوصل</h3>
+                        <p class="text-sm text-slate-500 font-light" data-translate="successSub">
+                            Your donation has been verified. A confirmation receipt, tracking code, and details of your matched family are sent to your email.
+                        </p>
+                    </div>
+                    <!-- Mock Receipt Output -->
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 text-left space-y-2">
+                        <div class="flex justify-between text-xs text-slate-400 font-bold uppercase">
+                            <span>Receipt ID</span>
+                            <span id="receipt-id">#AX-82194</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-700 font-bold">
+                            <span data-translate="receiptCampaign">Campaign</span>
+                            <span id="receipt-initiative" class="text-brand-green">Direct Family Aid</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-700 font-bold">
+                            <span data-translate="receiptAmount">Amount</span>
+                            <span id="receipt-amount">$50.00</span>
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        <button onclick="closeHelpModal()" class="w-full bg-brand-blue hover:bg-blue-900 text-white font-bold py-3 rounded-xl transition-all duration-200" data-translate="successClose">
+                            Return to Homepage
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- INTERACTIVE JAVASCRIPT SYSTEM -->
+    <script>
+        // State variables
+        let isArabic = false;
+
+        // Custom localized Translations
+        const localizedTexts = {
+            en: {
+                navProblem: "The Problem",
+                navSolution: "Our Solution",
+                navHow: "How It Works",
+                navDropdown: "Explore Initiatives",
+                ddOption1: "Direct Family Aid",
+                ddOption2: "Winter Warmth",
+                ddOption3: "Medical Support",
+                heroBadge: "100% Direct, Peer-to-Peer & Fully Transparent",
+                heroMainTitle: "ALKHIR - خيرك يوصل",
+                heroSub: "Connecting Hearts Directly",
+                heroDescription: "Your direct link to families who deserve support. Skip the complexities, experience direct verified connection, and secure complete peace of mind.",
+                ctaStart: "Start Helping",
+                btnLearnMore: "Learn How It Works",
+                statFamilies: "Families Helped",
+                statDonated: "Direct Aid Delivered",
+                statTransparency: "Dignity Retained",
+                cardVerifiedFamily: "Verified Case #4812",
+                cardStatus: "Direct Transfer Active",
+                cardActive: "98% Funded",
+                cardTestimonial: '"Thanks to ALKHIR, we directly paid for my daughter\'s vital heart surgery without waiting in shame. The donors are our angels."',
+                cardAuthor: "— Um-Ahmad, Verified Recipient",
+                cardGoal: "Goal: $2,400",
+                cardRaised: "$2,352 Raised",
+                problemBadge: "The Urgent Challenge",
+                problemTitle: "The Obstacles of Dignified Giving",
+                problemSubtitle: "Conventional systems of distributing aid are often broken, leaving those in pain waiting too long.",
+                problemStatementHeading: "A System Failing Those in Need",
+                problemMainText: '"Many people in need lack a secure and transparent way to receive help while maintaining their dignity."',
+                problemTag1: "Loss of Privacy",
+                problemTag2: "High Commission Fees",
+                problemTag3: "Zero Delivery Proof",
+                solutionBadge: "Our Core Mission",
+                solutionTitle: "Direct verified donor-family links",
+                solutionSubtitle: "Designed meticulously to ensure that every single coin goes exactly where it is destined, immediately.",
+                solutionMockSub: "ALKHIR Security Layer",
+                solutionMockTitle: "Built to restore transparency, efficiency, and absolute trust.",
+                solutionPoint1: "Zero operational cut taken from the donation value.",
+                solutionPoint2: "Personal receiver details are locked using modern key security.",
+                solutionPoint3: "Blockchain-grade delivery receipt shared with you directly.",
+                solutionStatementHeading: '"A trusted platform connecting donors directly with verified families in need."',
+                solutionMainText: "We bypass excessive organizational overhead, establishing a safe, real-time mechanism designed specifically to prioritize respect, speed, and real change.",
+                howBadge: "Three Steps To Impact",
+                howTitle: "How the ALKHIR Process Works",
+                howSubtitle: "Designed with ultimate simplicity in mind, to give you complete visibility at each stage of the process.",
+                step1Title: "Verify Case",
+                step1Desc: "Local verifiers personally visit, check economic proof, and approve each story before publish.",
+                step2Title: "Donate Securely",
+                step2Desc: "Commit your preferred donation using highly secured, encrypted processing methods.",
+                step3Title: "Track Delivery",
+                step3Desc: "Receive real-time receipt notification and visual confirmation once delivery completes.",
+                ctaCardHeading: "Ready to secure lives?",
+                ctaCardText: "Even a minimal gesture can provide warm clothes, medicine, or healthy food to a child tonight.",
+                modalHeading: "Make a Real Difference",
+                modalSub: "Specify your preferences, and we will direct your support.",
+                labelInitiative: "Select Campaign",
+                labelAmount: "Donation Amount ($ USD)",
+                labelName: "Full Name",
+                labelEmail: "Email Address",
+                labelAnonymous: "Donate anonymously",
+                btnSubmitDonation: "Process Safe Donation",
+                successHeading: "Thank You! خيرك يوصل",
+                successSub: "Your donation has been verified. A confirmation receipt, tracking code, and details of your matched family are sent to your email.",
+                receiptCampaign: "Campaign",
+                receiptAmount: "Amount",
+                successClose: "Return to Homepage"
+            },
+            ar: {
+                navProblem: "المشكلة",
+                navSolution: "حلنا",
+                navHow: "كيف نعمل",
+                navDropdown: "استكشف الحملات",
+                ddOption1: "كفالة الأسر المتعففة",
+                ddOption2: "حملة الشتاء الدافئ",
+                ddOption3: "الدعم والخدمات الطبية",
+                heroBadge: "100٪ مباشر، من متبرع إلى مستفيد وبشفافية تامة",
+                heroMainTitle: "الخير - خيرك يوصل",
+                heroSub: "نصل القلوب بالقلوب مباشرة",
+                heroDescription: "ربطك المباشر بالعائلات التي تستحق المساعدة. تجاوز التعقيدات، وعش تجربة العطاء الفوري والآمن بخصوصية تامة.",
+                ctaStart: "ابدأ بالمساعدة",
+                btnLearnMore: "كيف نعمل؟",
+                statFamilies: "أسر تم دعمها",
+                statDonated: "مجموع الدعم المباشر",
+                statTransparency: "الكرامة محفوظة",
+                cardVerifiedFamily: "حالة معتمدة #4812",
+                cardStatus: "تحويل مباشر فعال",
+                cardActive: "اكتمل بنسبة 98٪",
+                cardTestimonial: '"بفضل منصة الخير، استطعنا دفع تكاليف عملية القلب لابتنا دون ذل السؤال. المتبرعون كانوا الملائكة الحارسة لنا."',
+                cardAuthor: "— أم أحمد، مستفيدة معتمدة",
+                cardGoal: "الهدف: 2,400 دولار",
+                cardRaised: "تم جمع: 2,352 دولار",
+                problemBadge: "التحدي الحرج",
+                problemTitle: "عقبات العطاء الكريم وحفظ الكرامة",
+                problemSubtitle: "الأنظمة التقليدية لتوزيع المساعدات بطيئة ومكلفة، وغالباً ما تتعب المستحق.",
+                problemStatementHeading: "منظومة تقصر في حق المحتاج",
+                problemMainText: '"يفتقر الكثير من المحتاجين إلى وسيلة آمنة وشفافة لتلقي المساعدات مع الحفاظ على كرامتهم وخصوصيتهم."',
+                problemTag1: "فقدان الخصوصية",
+                problemTag2: "رسوم إدارية مرتفعة",
+                problemTag3: "غياب إثباتات التوصيل",
+                solutionBadge: "مهمتنا الأساسية",
+                solutionTitle: "اتصال مباشر بين المتبرع والأسرة",
+                solutionSubtitle: "تم تصميم المنصة بعناية فائقة لضمان وصول كل مساهمة إلى وجهتها الحقيقية مباشرة.",
+                solutionMockSub: "طبقة أمان منصة الخير",
+                solutionMockTitle: "بُنيت لاستعادة الشفافية والأمان والثقة المطلقة في التبرعات.",
+                solutionPoint1: "رسوم تشغيلية 0٪ مقتطعة من أموال التبرع الأساسية.",
+                solutionPoint2: "معلومات المستفيد الشخصية مشفرة ببروتوكولات أمان حديثة.",
+                solutionPoint3: "إثباتات تسليم رقمية وشفافة تصلك مباشرة.",
+                solutionStatementHeading: '"منصة موثوقة تربط المتبرعين مباشرة بالعائلات المعتمدة والمستحقة."',
+                solutionMainText: "نتخطى اللجان والتعقيدات البيروقراطية الطويلة، لنقدم لك وصولاً لحظياً يعطي الأولوية لكرامة المستفيد ونزاهة الخدمة.",
+                howBadge: "ثلاث خطوات للأثر",
+                howTitle: "آلية عمل منصة الخير",
+                howSubtitle: "صُممت بذكاء وبساطة تامة لتوفر لك الرؤية والشفافية في كل مرحلة.",
+                step1Title: "التحقق من الحالة",
+                step1Desc: "يقوم ممثلونا الميدانيون بزيارة الحالة والتأكد من المستندات المعيشية قبل النشر.",
+                step2Title: "التبرع الآمن",
+                step2Desc: "قدم دعمك بسهولة وراحة بال عبر بوابات الدفع المشفرة والآمنة.",
+                step3Title: "تتبع التسليم",
+                step3Desc: "احصل على تأكيد فوري بالاستلام مع صور توثيقية حقيقية لعملية التسليم.",
+                ctaCardHeading: "مستعد لإحداث فارق حقيقي؟",
+                ctaCardText: "لمسة صغيرة منك الليلة يمكن أن تدعم دواءً لشيخ، أو تدفئ طفلاً في البرد.",
+                modalHeading: "ساهم في تغيير حياتهم",
+                modalSub: "حدد تفاصيل مساهمتك، وسنوجهها فوراً وبأمان تامة.",
+                labelInitiative: "اختر الحملة",
+                labelAmount: "قيمة الدفع ($ دولار)",
+                labelName: "الاسم الكامل",
+                labelEmail: "البريد الإلكتروني",
+                labelAnonymous: "تبرع بهوية مجهولة",
+                btnSubmitDonation: "إجراء الدفع الآمن",
+                successHeading: "تقبل الله طاعاتكم! خيرك يوصل",
+                successSub: "تم تأكيد مساهمتك الطيبة بنجاح. سنرسل إليك فاتورة التبرع، رمز التتبع، وملخصاً عاجلاً عن العائلة المستفيدة.",
+                receiptCampaign: "الحملة",
+                receiptAmount: "القيمة",
+                successClose: "العودة للرئيسية"
+            }
+        };
+
+        // Scroll to the top of the viewport
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle mobile hamburger menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Dropdown Logic
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdown-menu');
+            const arrow = document.getElementById('dropdown-arrow');
+            const isHidden = dropdown.classList.contains('pointer-events-none');
+            
+            if (isHidden) {
+                dropdown.classList.remove('pointer-events-none', 'opacity-0', 'scale-95');
+                dropdown.classList.add('opacity-100', 'scale-100');
+                arrow.classList.add('rotate-180');
+            } else {
+                dropdown.classList.add('pointer-events-none', 'opacity-0', 'scale-95');
+                dropdown.classList.remove('opacity-100', 'scale-100');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // Action when select initiative inside dropdown
+        function selectDropdown(optionValue) {
+            const selectSpan = document.getElementById('dropdown-selected');
+            const initiativeSelect = document.getElementById('initiative-select');
+            
+            // Highlight selected item visual state
+            selectSpan.innerText = optionValue;
+            
+            // Synced selection in modal form selector
+            initiativeSelect.value = optionValue;
+            
+            // Close dropdown safely
+            toggleDropdown();
+            
+            // Smoothly pop modal open to fulfill user action
+            openHelpModal();
+        }
+
+        // Keep dropdown closed if clicking outside
+        window.addEventListener('click', function(e) {
+            const container = document.getElementById('dropdown-container');
+            if (container && !container.contains(e.target)) {
+                const dropdown = document.getElementById('dropdown-menu');
+                const arrow = document.getElementById('dropdown-arrow');
+                if (dropdown && !dropdown.classList.contains('pointer-events-none')) {
+                    dropdown.classList.add('pointer-events-none', 'opacity-0', 'scale-95');
+                    dropdown.classList.remove('opacity-100', 'scale-100');
+                    arrow.classList.remove('rotate-180');
+                }
+            }
+        });
+
+        // Localized language toggle
+        function toggleLanguage() {
+            isArabic = !isArabic;
+            const targetLang = isArabic ? 'ar' : 'en';
+            
+            // Adjust body direction and text alignments based on language flow
+            if (isArabic) {
+                document.body.dir = 'rtl';
+                document.body.classList.add('font-[Cairo]');
+                document.body.classList.remove('font-sans');
+                document.getElementById('lang-btn-text').innerText = 'English';
+            } else {
+                document.body.dir = 'ltr';
+                document.body.classList.add('font-sans');
+                document.body.classList.remove('font-[Cairo]');
+                document.getElementById('lang-btn-text').innerText = 'العربية';
+            }
+
+            // Perform DOM manipulation for translated texts
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const translationKey = el.getAttribute('data-translate');
+                if (localizedTexts[targetLang][translationKey]) {
+                    el.innerText = localizedTexts[targetLang][translationKey];
+                }
+            });
+
+            // Re-apply translated defaults on standard form elements
+            const select = document.getElementById('initiative-select');
+            if (select) {
+                const opt1 = select.options[0];
+                const opt2 = select.options[1];
+                const opt3 = select.options[2];
+                opt1.text = localizedTexts[targetLang].ddOption1;
+                opt2.text = localizedTexts[targetLang].ddOption2;
+                opt3.text = localizedTexts[targetLang].ddOption3;
+            }
+        }
+
+        // Micro donation quick selection in preview card
+        function quickDonate(amount) {
+            const amountInput = document.getElementById('donation-amount');
+            if (amountInput) {
+                amountInput.value = amount;
+            }
+            openHelpModal();
+        }
+
+        // Modal Action Handlers
+        function openHelpModal() {
+            const modal = document.getElementById('help-modal');
+            const formState = document.getElementById('modal-form-state');
+            const successState = document.getElementById('modal-success-state');
+            
+            // Clear prior states
+            formState.classList.remove('hidden');
+            successState.classList.add('hidden');
+            
+            // Make modal visual
+            modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100');
+            document.body.style.overflow = 'hidden'; // block host scrolling
+        }
+
+        function closeHelpModal() {
+            const modal = document.getElementById('help-modal');
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = ''; // restore scrolling
+            }, 300);
+        }
+
+        // Process Interactive Form Submission
+        function submitDonation(event) {
+            event.preventDefault(); // Stop standard redirect/refresh
+            
+            // Gather values
+            const initiative = document.getElementById('initiative-select').value;
+            const amount = document.getElementById('donation-amount').value;
+            const name = document.getElementById('donor-name').value;
+            const isAnon = document.getElementById('donor-anonymous').checked;
+
+            // Generate temporary unique Receipt ID
+            const randomReceipt = 'AX-' + Math.floor(100000 + Math.random() * 900000);
+            
+            // Configure Success State display elements
+            document.getElementById('receipt-id').innerText = randomReceipt;
+            document.getElementById('receipt-initiative').innerText = initiative;
+            document.getElementById('receipt-amount').innerText = '$' + Number(amount).toFixed(2);
+            
+            // Smoothly swap forms states within modal
+            document.getElementById('modal-form-state').classList.add('hidden');
+            document.getElementById('modal-success-state').classList.remove('hidden');
+
+            // Reset initial inputs
+            document.getElementById('donation-form').reset();
+        }
+
+        // Simple Simulated live counters
+        function runCounters() {
+            let initialFamilies = 14230;
+            let initialRaised = 4821800;
+            
+            // Update stats subtly in background every few seconds
+            setInterval(() => {
+                initialFamilies += Math.floor(Math.random() * 2);
+                initialRaised += Math.floor(Math.random() * 25) + 10;
+                
+                document.getElementById('stat-families').innerText = initialFamilies.toLocaleString() + '+';
+                document.getElementById('stat-raised').innerText = '$' + (initialRaised / 1000000).toFixed(2) + 'M+';
+            }, 4000);
+        }
+
+        // Initialize script behaviors
+        window.onload = function() {
+            runCounters();
+        };
+    </script>
+</body>
+</html>
